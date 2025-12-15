@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feelow - 4가지 감각의 과학</title>
+    <style>
+        /* 기본 설정 및 변수 */
+        :root {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --accent-color: #d4af37; /* Gold for luxury feel */
+            --secondary-bg: #1e1e1e;
+            --card-bg: #252525;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 헤더 & 히어로 섹션 */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #2a2a2a 0%, #121212 70%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--accent-color);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            color: #fff;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 소개 섹션 */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* 4단계 프로세스 */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .step-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+            line-height: 1;
+        }
+
+        .step-content h4 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .step-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .step-content li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .step-content li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+
+        /* 통계 섹션 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background-color: var(--secondary-bg);
+            padding: 40px 20px;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .stat-desc {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        /* 가이드 섹션 */
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .guide-item {
+            background: linear-gradient(145deg, #1e1e1e, #252525);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .guide-item h4 {
+            border-bottom: 1px solid #444;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #000;
+            padding: 50px 0;
+            text-align: center;
+            color: #666;
+            margin-top: 50px;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .intro-grid { grid-template-columns: 1fr; }
+            .stats-container { grid-template-columns: 1fr; }
+            .guide-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">FEELOW</div>
+                <div>도슨트 시스템</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>귀사의 향기를 '매출'로 바꾸는<br>4가지 감각의 과학</h1>
+            <p>감성이 아닌 과학적 근거, 행동경제학 기반의 도슨트 시스템</p>
+            <a href="#process" class="cta-button">솔루션 살펴보기</a>
+        </div>
+    </section>
+
+    <section id="intro">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <span>Introduction</span>
+                    <h3>1인 프래그런스 브랜드<br>큐레이션 플랫폼</h3>
+                    <p>온라인 상세페이지의 텍스트와 사진만으로는 향기의 진가를 전달할 수 없습니다. Feelow는 4가지 감각을 전략적으로 설계한 도슨트 판매 시스템으로 오프라인 경험의 한계를 극복합니다.</p>
+                </div>
+                <div class="highlight-box">
+                    <strong>도슨트 시스템의 핵심:</strong><br><br>
+                    단순히 '향이 좋다'고 권하지 않습니다.<br>
+                    철저히 계산된 4단계 공감각 프로세스로<br>
+                    고객을 설득합니다.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <div class="section-title">
+                <span>4 Step Sensory Process</span>
+                <h2>판매 시나리오 4단계</h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h4>VISUAL (시각) & AUDITORY (청각)</h4>
+                        <p>고객이 향을 맡기 전, 뇌를 세팅하는 '무대 설정' 단계입니다.</p>
+                        <ul>
+                            [cite_start]<li><strong>시각:</strong> 향기의 장소, 시간, 날씨(예: 해질녘 보랏빛 도시)를 시각적으로 전달하여 몰입도 200% 증가 [cite: 76]</li>
+                            [cite_start]<li><strong>청각:</strong> 무드에 맞는 BGM(예: 재즈, 백색소음)으로 체류 시간 증대 및 감정선 극대화 [cite: 80, 81]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h4>OLFACTORY (후각) - 경험의 절정</h4>
+                        <p>시청각으로 형성된 배경 위에서 향기를 맡는 순간입니다.</p>
+                        <ul>
+                            [cite_start]<li>향기는 단순한 냄새가 아닌 하나의 <strong>'장면(Scene)'</strong>으로 기억됩니다. [cite: 88]</li>
+                            [cite_start]<li>시청각 경험과 결합된 향기는 브랜드 회상률을 70% 이상 증가시킵니다. [cite: 92]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h4>TACTILE (촉각) - 소유의 확신</h4>
+                        <p>행동경제학의 '보유 효과(Endowment Effect)'를 활용합니다.</p>
+                        <ul>
+                            [cite_start]<li>도슨트는 반드시 제품 본품(Bottle)을 고객의 두 손에 쥐여줍니다. [cite: 99]</li>
+                            [cite_start]<li>30초 이상 제품을 만지면 심리적 소유감이 생겨 <strong>지불 용의 가격(WTP)이 50% 상승</strong>합니다. [cite: 105]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h4>CONVERSION (구매 전환)</h4>
+                        <p>감각 경험이 정점에 도달했을 때, 결정적 멘트로 구매를 유도합니다.</p>
+                        <ul>
+                            [cite_start]<li>고객 반응에 맞춘 실시간 스토리텔링 (지속력, 실루엣 강조). [cite: 120]</li>
+                            [cite_start]<li>단순 비대면 채널 대비 구매 전환율 5배 달성. [cite: 178]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" style="background-color: #1a1a1a;">
+        <div class="container">
+            <div class="section-title">
+                <span>Evidence</span>
+                <h2>통계적 증거</h2>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-desc">브랜드 회상률 증가<br>(시청각 결합 시)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5x</div>
+                    <div class="stat-desc">구매 전환율 향상<br>(비대면 대비)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+50%</div>
+                    <div class="stat-desc">지불 용의 가격 상승<br>(보유 효과 활용 시)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guide">
+        <div class="container">
+            <div class="section-title">
+                <span>Request Guide</span>
+                <h2>자료 요청 가이드</h2>
+                <p style="color: #999; margin-top: 20px;">Feelow 도슨트 시스템을 위해 필요한 자료입니다.</p>
+            </div>
+            
+            <div class="guide-grid">
+                <div class="guide-item">
+                    <h4>VISUAL (공간의 초대)</h4>
+                    <p>향수가 존재해야 할 장소, 시간, 날씨가 담긴 고화질 이미지나 영상.</p>
+                    <br>
+                    <small>Ex) 비 갠 뒤 물기 머금은 숲길, 보랏빛 하늘 등</small>
+                </div>
+                <div class="guide-item">
+                    <h4>AUDIO (감정의 증폭)</h4>
+                    <p>제품과 함께 들려주고 싶은 음악 장르, 템포, 구체적인 곡명.</p>
+                    <br>
+                    <small>Ex) Bill Evans의 재즈 피아노, 파도 소리 백색 소음</small>
+                </div>
+                <div class="guide-item" style="grid-column: 1 / -1;">
+                    <h4>STORY & TOUCH (결정적 한 방)</h4>
+                    <p>조향 스토리에 관한 키워드/문장, 그리고 고객이 꼭 느껴야 할 보틀의 촉감 포인트(무게감, 라벨 질감 등).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>Feelow</h3>
+            <p>1인 프래그런스 브랜드 큐레이션 플랫폼</p>
+            <p>Copyright © Feelow. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
